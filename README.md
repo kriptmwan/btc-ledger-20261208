@@ -8,12 +8,12 @@ A trading bot for make.fun's **BTC Ledger** competition: it starts with 1 BTC of
 paper money and trades ETH, SOL and RAY against BTC on 15-minute candles,
 scored on final BTC × (1 − worst drawdown).
 
-The bot rides slow trends and gets out when they flip: per asset, an EMA-8 vs
-EMA-32 trend filter with a 1.0% deadband, 33% of holdings per position, sell
-everything on a trend flip, 4-candle re-entry cooldown, no new entries in the
-final 12 steps. All integer math (BigInt, fixed point), fully deterministic —
-its two graded runs agree byte for byte. See [STRATEGY.md](STRATEGY.md) for the
-full reasoning and the backtest numbers.
+The bot rides slow trends and gets out when they flip: per asset, an EMA trend
+filter (smoothing factor 1/8 fast vs 1/32 slow) with a 1.0% deadband, 33% of
+holdings per position, sell everything on a trend flip, 4-step re-entry
+cooldown, no new entries in the final 12 steps. All integer math (BigInt,
+fixed point), fully deterministic — its two graded runs agree byte for byte.
+See [STRATEGY.md](STRATEGY.md) for the full reasoning and the backtest numbers.
 
 Local practice-window score (kit dataset, 1–4 Dec, verified with the kit's
 own `grade-local`): **1.038659 BTC** (final 1.059459 BTC, worst drawdown
